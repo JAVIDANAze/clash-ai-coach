@@ -11,38 +11,34 @@ import android.widget.Button
 
 class MainActivity : Activity() {
 
+    private val bgColor = Color.rgb(18, 25, 42)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        showHome()
+    }
 
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.gravity = Gravity.CENTER
-        layout.setPadding(32, 40, 32, 40)
-        layout.setBackgroundColor(Color.rgb(18, 25, 42))
+    private fun showHome() {
+        val layout = createLayout()
 
-        val title = TextView(this)
-        title.text = "⚔️ CLASH AI COACH"
-        title.textSize = 28f
-        title.setTextColor(Color.WHITE)
-        title.gravity = Gravity.CENTER
+        val title = createText("⚔️ CLASH AI COACH", 28f, Color.WHITE)
+        val subtitle = createText(
+            "Sənin şəxsi döyüş köməkçin",
+            18f,
+            Color.LTGRAY
+        )
 
-        val subtitle = TextView(this)
-        subtitle.text = "Sənin şəxsi döyüş köməkçin"
-        subtitle.textSize = 16f
-        subtitle.setTextColor(Color.LTGRAY)
-        subtitle.gravity = Gravity.CENTER
-
-        val status = TextView(this)
-        status.text = "Sistem hazırdır"
-        status.textSize = 20f
-        status.setTextColor(Color.GREEN)
-        status.gravity = Gravity.CENTER
+        val status = createText(
+            "Analiz sistemi hazırdır",
+            20f,
+            Color.GREEN
+        )
 
         val startButton = Button(this)
         startButton.text = "DÖYÜŞ ANALİZİNƏ BAŞLA"
 
         startButton.setOnClickListener {
-            status.text = "Analiz modulu hazırlanır"
+            showAnalysis()
         }
 
         layout.addView(title)
@@ -52,4 +48,60 @@ class MainActivity : Activity() {
 
         setContentView(layout)
     }
+
+    private fun showAnalysis() {
+        val layout = createLayout()
+
+        val title = createText(
+            "⚔️ DÖYÜŞ ANALİZİ",
+            26f,
+            Color.WHITE
+        )
+
+        val info = createText(
+            "Analiz bölməsinə xoş gəlmisən!\n\n" +
+            "Burada Clash Royale döyüşlərinin " +
+            "təhlili aparılacaq.\n\n" +
+            "Analiz modulu hazırlanır.",
+            18f,
+            Color.LTGRAY
+        )
+
+        val backButton = Button(this)
+        backButton.text = "GERİ"
+
+        backButton.setOnClickListener {
+            showHome()
+        }
+
+        layout.addView(title)
+        layout.addView(info)
+        layout.addView(backButton)
+
+        setContentView(layout)
+    }
+
+    private fun createLayout(): LinearLayout {
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(32, 40, 32, 40)
+            setBackgroundColor(bgColor)
+        }
+    }
+
+    private fun createText(
+        value: String,
+        size: Float,
+        color: Int
+    ): TextView {
+        return TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            gravity = Gravity.CENTER
+            setPadding(0, 16, 0, 16)
+        }
+    }
 }
+
